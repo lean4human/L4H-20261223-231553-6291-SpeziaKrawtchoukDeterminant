@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "0249d505c14e145a963f8a6e390d8fd250216fcd0bb1e7b3ff69954892c2dd6e",
-      "source": {
-        "revision": "8d592d503e1ea84360be200577e658b089fd0735",
-        "path": "README.md",
-        "sha256": "2a33f0cc544ab2f67ca6f95968c3739342fd4710a2797929b69dd094b839a647",
-        "authors": [
-          "Stefano Spezia"
-        ],
-        "locator": "Stefano Spezia, OEIS A397445, revision fifteen, lines five and six and the first formula on line nine, determinant.",
-        "prior_credit": "Stefano Spezia records this identity using Wolfdieter Lang's sign sequence and N. J. A. Sloane's power sequence. In 2019 Nicolas Nagel recorded the positive determinant for the transpose with the row order reversed in A006125."
-      },
       "reading": {
         "en": {
           "statement": "For a nonnegative integer $n$, let $K_n$ be the integer matrix with rows and columns numbered from $0$ to $n-1$. Its entry in row $i$ and column $j$ is the coefficient of $x^i$ in\n$$(1+x)^{n-1-j}(1-x)^j.$$\nUse the empty matrix when $n=0$.\n\nFor every integer $n\\ge 0$, the determinant is\n$$\\det K_n=(-2)^{n(n-1)/2}.$$",
@@ -35,7 +23,43 @@
           "title": "Krawtchouk 矩阵的行列式及其符号",
           "value": "这个符号区分了原列序和反向列序。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "A057077 repeats positive, positive, negative, negative from index zero. Its sign is the parity sign of the triangular exponent in A006125. Natural subtraction at size zero gives exponent zero.",
+        "correspondence": {
+          "conclusion": "The determinant is the indicated signed power of two.",
+          "correspondence": "Subtract one from both source indices. The alternating binomial convolution extracts the indicated coefficient. This is the finite polynomial form of the terminating hypergeometric expression in the entry, with no terms beyond the smaller index. The product uses the column convention of Feinsilver and Kocik. Size zero has no entries. A057077 repeats positive, positive, negative, negative from index zero. Its sign is the parity sign of the triangular exponent in A006125. Natural subtraction at size zero gives exponent zero.",
+          "definitions": "Columns occur in increasing order of $j$. The empty determinant is $1$.",
+          "hypotheses": "Any nonnegative size with the stated column order.",
+          "reviewer": "site-review-lYqYYsWQNeUlBT4DE5yV8MHNahpoEZPkTptkH7kvip4",
+          "scope": "A057077 repeats positive, positive, negative, negative from index zero. Its sign is the parity sign of the triangular exponent in A006125. Natural subtraction at size zero gives exponent zero.",
+          "source_statement": "For a nonnegative integer $n$, let $K_n$ be the integer matrix with rows and columns numbered from $0$ to $n-1$. Its entry in row $i$ and column $j$ is the coefficient of $x^i$ in\n$$(1+x)^{n-1-j}(1-x)^j.$$\nUse the empty matrix when $n=0$.\n\nFor every integer $n\\ge 0$, the determinant is\n$$\\det K_n=(-2)^{n(n-1)/2}.$$"
+        },
+        "dependencies": "Integer matrices on finite ordinals, binomial coefficients and finite sums. The selected invariant is taken from Mathlib for the given matrix size.",
+        "domains": "Columns occur in increasing order of $j$. The empty determinant is $1$.",
+        "evidence": {
+          "audit_sha256": "17e0b13d627ab8773aa6c3ce44a27f05efc1d56c3c605bf92eb8149bde7df5bf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "383481fc3ec2a5765ac626a264ef9bf79185bc7950a5b956a4dcf3a4b286e5f1"
+        },
+        "nonvacuity": "Sizes zero and one give one. At size two the determinant is negative two.",
+        "preparer": "site-publication-8d592d503e1ea84360be200577e658b089fd0735",
+        "reviewer": "site-review-lYqYYsWQNeUlBT4DE5yV8MHNahpoEZPkTptkH7kvip4",
+        "source_sha256": "2a33f0cc544ab2f67ca6f95968c3739342fd4710a2797929b69dd094b839a647",
+        "target_digest": "0249d505c14e145a963f8a6e390d8fd250216fcd0bb1e7b3ff69954892c2dd6e"
+      },
+      "source": {
+        "authors": [
+          "Stefano Spezia"
+        ],
+        "locator": "Stefano Spezia, OEIS A397445, revision fifteen, lines five and six and the first formula on line nine, determinant.",
+        "path": "README.md",
+        "prior_credit": "Stefano Spezia records this identity using Wolfdieter Lang's sign sequence and N. J. A. Sloane's power sequence. In 2019 Nicolas Nagel recorded the positive determinant for the transpose with the row order reversed in A006125.",
+        "revision": "8d592d503e1ea84360be200577e658b089fd0735",
+        "sha256": "2a33f0cc544ab2f67ca6f95968c3739342fd4710a2797929b69dd094b839a647"
+      },
+      "state": "ready",
+      "target_digest": "0249d505c14e145a963f8a6e390d8fd250216fcd0bb1e7b3ff69954892c2dd6e"
     }
   }
 }
