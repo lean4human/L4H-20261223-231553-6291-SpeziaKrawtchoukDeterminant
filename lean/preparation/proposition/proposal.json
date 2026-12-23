@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "n X n Krawtchouk matrix",
+      "id": "size",
+      "lean_fragment": "Matrix (Fin n) (Fin n) ℤ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1 <= i,j <= n",
+      "id": "indices",
+      "lean_fragment": "fun i j =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "C(n-1,i-1)*hypergeom([1-i, 1-j], [1-n], 2)",
+      "id": "entry",
+      "lean_fragment": "(-1 : ℤ) ^ k * (Nat.choose j.val k : ℤ) *\n      (Nat.choose (n - 1 - j.val) (i.val - k) : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "hypergeom([1-i, 1-j]",
+      "id": "termination",
+      "lean_fragment": "Finset.range (min i.val j.val + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "det(M(n))",
+      "id": "det",
+      "lean_fragment": "(speziaMatrix n).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A057077(n)",
+      "id": "sign",
+      "lean_fragment": "(-2 : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A006125(n)",
+      "id": "sizepower",
+      "lean_fragment": "n * (n - 1) / 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-8d592d503e1ea84360be200577e658b089fd0735",
+  "reading": {
+    "en": {
+      "contribution": "The sign distinguishes the prescribed order from the order with the columns reversed.",
+      "credit": "Stefano Spezia records this identity using Wolfdieter Lang's sign sequence and N. J. A. Sloane's power sequence. In 2019 Nicolas Nagel recorded the positive determinant for the transpose with the row order reversed in A006125.",
+      "motivation": "Why does the sign stay the same for two successive sizes before it changes?",
+      "statement": "For a nonnegative integer $n$, let $K_n$ be the integer matrix with rows and columns numbered from $0$ to $n-1$. Its entry in row $i$ and column $j$ is the coefficient of $x^i$ in\n$$(1+x)^{n-1-j}(1-x)^j.$$\nUse the empty matrix when $n=0$.\n\nFor every integer $n\\ge 0$, the determinant is\n$$\\det K_n=(-2)^{n(n-1)/2}.$$",
+      "title": "The signed determinant of the Krawtchouk matrix"
+    },
+    "zh": {
+      "contribution": "这个符号区分了原列序和反向列序。",
+      "credit": "Stefano Spezia 用 Wolfdieter Lang 的符号数列和 N. J. A. Sloane 的幂数列记述这一恒等式。Nicolas Nagel 在 2019 年于 A006125 给出将该矩阵转置后再颠倒行序所得矩阵的正行列式。",
+      "motivation": "为什么行列式的符号连续两阶相同，然后才改变？",
+      "statement": "对非负整数 $n$，令 $K_n$ 为行、列均从 $0$ 编到 $n-1$ 的整数矩阵。第 $i$ 行第 $j$ 列的元素是多项式\n$$(1+x)^{n-1-j}(1-x)^j$$\n中 $x^i$ 的系数。规定 $K_0$ 为空矩阵。\n\n对每个整数 $n\\ge0$，行列式满足\n$$\\det K_n=(-2)^{n(n-1)/2}.$$",
+      "title": "Krawtchouk 矩阵的行列式及其符号"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-231553-6291-SpeziaKrawtchoukDeterminant",
+  "review_scope": {
+    "boundary_cases": "A057077 repeats positive, positive, negative, negative from index zero. Its sign is the parity sign of the triangular exponent in A006125. Natural subtraction at size zero gives exponent zero.",
+    "correspondence": {
+      "conclusion": "The determinant is the indicated signed power of two.",
+      "correspondence": "Subtract one from both source indices. The alternating binomial convolution extracts the indicated coefficient. This is the finite polynomial form of the terminating hypergeometric expression in the entry, with no terms beyond the smaller index. The product uses the column convention of Feinsilver and Kocik. Size zero has no entries. A057077 repeats positive, positive, negative, negative from index zero. Its sign is the parity sign of the triangular exponent in A006125. Natural subtraction at size zero gives exponent zero.",
+      "definitions": "Columns occur in increasing order of $j$. The empty determinant is $1$.",
+      "hypotheses": "Any nonnegative size with the stated column order.",
+      "reviewer": "site-review-lYqYYsWQNeUlBT4DE5yV8MHNahpoEZPkTptkH7kvip4",
+      "scope": "A057077 repeats positive, positive, negative, negative from index zero. Its sign is the parity sign of the triangular exponent in A006125. Natural subtraction at size zero gives exponent zero.",
+      "source_statement": "For a nonnegative integer $n$, let $K_n$ be the integer matrix with rows and columns numbered from $0$ to $n-1$. Its entry in row $i$ and column $j$ is the coefficient of $x^i$ in\n$$(1+x)^{n-1-j}(1-x)^j.$$\nUse the empty matrix when $n=0$.\n\nFor every integer $n\\ge 0$, the determinant is\n$$\\det K_n=(-2)^{n(n-1)/2}.$$"
+    },
+    "dependencies": "Integer matrices on finite ordinals, binomial coefficients and finite sums. The selected invariant is taken from Mathlib for the given matrix size.",
+    "domains": "Columns occur in increasing order of $j$. The empty determinant is $1$.",
+    "nonvacuity": "Sizes zero and one give one. At size two the determinant is negative two.",
+    "preparer": "site-publication-8d592d503e1ea84360be200577e658b089fd0735",
+    "reviewer": "site-review-lYqYYsWQNeUlBT4DE5yV8MHNahpoEZPkTptkH7kvip4",
+    "source_sha256": "2a33f0cc544ab2f67ca6f95968c3739342fd4710a2797929b69dd094b839a647",
+    "target_digest": "0249d505c14e145a963f8a6e390d8fd250216fcd0bb1e7b3ff69954892c2dd6e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Stefano Spezia"
+    ],
+    "locator": "Stefano Spezia, OEIS A397445, revision fifteen, lines five and six and the first formula on line nine, determinant.",
+    "path": "README.md",
+    "prior_credit": "Stefano Spezia records this identity using Wolfdieter Lang's sign sequence and N. J. A. Sloane's power sequence. In 2019 Nicolas Nagel recorded the positive determinant for the transpose with the row order reversed in A006125.",
+    "revision": "8d592d503e1ea84360be200577e658b089fd0735",
+    "sha256": "2a33f0cc544ab2f67ca6f95968c3739342fd4710a2797929b69dd094b839a647"
+  },
+  "source_digest": "2a33f0cc544ab2f67ca6f95968c3739342fd4710a2797929b69dd094b839a647",
+  "sources": {
+    "README.md": {
+      "sha256": "2a33f0cc544ab2f67ca6f95968c3739342fd4710a2797929b69dd094b839a647"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Matrix.Determinant.Basic\nimport Mathlib.Data.Nat.Choose.Basic\n\ndef speziaMatrix (n : ℕ) : Matrix (Fin n) (Fin n) ℤ := fun i j =>\n  ∑ k ∈ Finset.range (min i.val j.val + 1),\n    (-1 : ℤ) ^ k * (Nat.choose j.val k : ℤ) *\n      (Nat.choose (n - 1 - j.val) (i.val - k) : ℤ)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, (speziaMatrix n).det = (-2 : ℤ) ^ (n * (n - 1) / 2)\n",
+    "state": "preparing",
+    "target_digest": "0249d505c14e145a963f8a6e390d8fd250216fcd0bb1e7b3ff69954892c2dd6e"
+  },
+  "target_id": "proposition"
+}
